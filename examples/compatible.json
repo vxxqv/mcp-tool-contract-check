@@ -1,0 +1,21 @@
+{
+  "tools": [
+    {
+      "name": "search_notes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string"},
+          "format": {"type": "string", "enum": ["text", "markdown", "html"]},
+          "workspace": {"type": "string"}
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_notebooks",
+      "inputSchema": {"type": "object", "additionalProperties": false}
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "search_notes",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {"type": "string"},
+            "format": {"type": "string", "enum": ["text", "markdown"]}
+          },
+          "required": ["query"],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "list_notebooks",
+        "inputSchema": {"type": "object", "additionalProperties": false}
+      }
+    ]
+  }
+}

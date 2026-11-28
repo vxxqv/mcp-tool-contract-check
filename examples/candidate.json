@@ -1,0 +1,17 @@
+{
+  "tools": [
+    {
+      "name": "search_notes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string"},
+          "format": {"type": "string", "enum": ["markdown"]},
+          "workspace": {"type": "string"}
+        },
+        "required": ["query", "workspace"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
