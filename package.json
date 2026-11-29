@@ -1,10 +1,12 @@
 {
   "name": "mcp-tool-contract-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Catch breaking changes between saved MCP tools lists in CI",
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc --project tsconfig.json",
     "test": "tsc --project tsconfig.json && node --test tests/contracts.test.mjs"
