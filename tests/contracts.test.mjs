@@ -27,6 +27,22 @@ test('knows the direction of type widening and finite number domains', () => {
   assert.equal(compareSchemas(input({x: {enum: [true, 1]}}), input({x: {enum: [1]}})).status, 'breaking');
 });
 
+test('compares the intersection of a scalar enum and its declared type', () => {
+  const baseline = input({format: {type: 'string', enum: ['text', 'json', false]}});
+  const equivalent = input({format: {enum: ['text', 'json']}});
+  assert.equal(compareSchemas(baseline, equivalent).status, 'compatible');
+  assert.equal(compareSchemas(equivalent, baseline).status, 'compatible');
+
+  const narrowed = compareSchemas(baseline, input({format: {type: 'string', enum: ['json', null]}}));
+  assert.equal(narrowed.status, 'breaking');
+  assert.deepEqual(narrowed.changes.map(change => change.path), ['/inputSchema/properties/format']);
+
+  const forbidden = input({format: {type: 'integer', enum: ['text', null]}});
+  assert.equal(compareSchemas(forbidden, input({format: false})).status, 'compatible');
+  assert.equal(compareSchemas(equivalent, forbidden).status, 'breaking');
+  assert.equal(compareSchemas(baseline, input({format: {type: 'string', enum: ['json', {}]}})).status, 'review');
+});
+
 test('adding a typed optional field can narrow a formerly open input', () => {
   const extraField = {new: {type: 'string'}};
   assert.equal(compareSchemas(input({}, [], true), input(extraField, [], true)).status, 'breaking');
