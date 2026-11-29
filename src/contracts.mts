@@ -81,12 +81,10 @@ function parseField(schema: unknown): Field | undefined {
       kind !== 'null' && kind !== 'integer' && kind !== 'number') return undefined;
   if (schema.type === 'any' || schema.type === null) return undefined;
   const field: Field = {kind};
-  if (schema.enum !== undefined) {
-    if (!Array.isArray(schema.enum) || !schema.enum.length ||
-        !schema.enum.every(value => isScalar(value) && accepts(field, value))) return undefined;
-    field.values = schema.enum;
-  }
-  return field;
+  if (schema.enum === undefined) return field;
+  if (!Array.isArray(schema.enum) || !schema.enum.length || !schema.enum.every(isScalar)) return undefined;
+  const values = schema.enum.filter(value => accepts(field, value));
+  return values.length ? {kind, values} : never;
 }
 
 function flatInput(schema: JsonObject): Input | undefined {
